@@ -1,0 +1,36 @@
+#cloud:
+#  gateway:
+#    routes:
+#      - id: order-service
+#        uri: lb://ORDERMANAGEMENTSERVICE
+#        predicates:
+#          - Path=/**
+#
+#      - id: restaurant-service
+#        uri: http://localhost:8080
+#        predicates:
+#          - Path=/api/v1/restaurant/**
+spring:
+  application:
+    name: api-gateway
+
+server:
+  port: 8083
+
+cloud:
+    gateway:
+      routes:
+        - id: test-route
+          uri: https://httpbin.org
+          predicates:
+            - Path=/test/**
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "*"
+#      - id: user-service
+#        uri: http://localhost:8084
+#        predicates:
+#          - Path=/api/v1/**

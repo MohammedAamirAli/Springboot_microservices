@@ -9,11 +9,13 @@
         <outputRelativeToContentRoot value="true" />
         <module name="EurekaServer" />
         <module name="RestaurantSearchService" />
+        <module name="onlineorder" />
         <module name="OrderManagementService" />
       </profile>
     </annotationProcessing>
     <bytecodeTargetLevel>
       <module name="EurekaServer" target="17" />
+      <module name="onlineorder" target="17" />
       <module name="OrderManagementService" target="17" />
       <module name="RestaurantSearchService" target="17s" />
     </bytecodeTargetLevel>
@@ -23,6 +25,7 @@
       <module name="EurekaServer" options="-parameters" />
       <module name="OrderManagementService" options="-parameters" />
       <module name="RestaurantSearchService" options="-parameters" />
+      <module name="onlineorder" options="-parameters" />
     </option>
   </component>
 </project>

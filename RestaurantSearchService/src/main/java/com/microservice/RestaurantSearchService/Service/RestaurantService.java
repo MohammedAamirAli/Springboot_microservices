@@ -1,8 +1,7 @@
 package com.microservice.RestaurantSearchService.Service;
 
+import com.microservice.RestaurantSearchService.Model.OrderDetail;
 import com.microservice.RestaurantSearchService.Model.Restaurant;
-import com.microservice.RestaurantSearchService.Repository.RestaurantRepository;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -14,6 +13,8 @@ public interface RestaurantService {
        List<Restaurant> restbydistance(String dis);
        List<Restaurant> restbycuisine(String cuisine);
        List<Restaurant> restbybudget(String budget);
+       Restaurant addrestaurant(Restaurant restaurant);
+       OrderDetail getProductList(int orderId);
 
 
 

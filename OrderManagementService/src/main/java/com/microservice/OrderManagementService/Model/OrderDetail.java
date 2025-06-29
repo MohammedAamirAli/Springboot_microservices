@@ -25,10 +25,6 @@ public class OrderDetail {
     private long orderTime;
     private long deliveryTime;
     private String paymentId;
-
-
-
-
     @OneToMany(cascade =CascadeType.ALL)
     @JoinColumn(name ="fk_id",referencedColumnName="orderId")
     private List<ItemQuantity> items;

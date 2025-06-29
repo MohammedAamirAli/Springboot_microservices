@@ -3,26 +3,27 @@ package com.microservice.RestaurantSearchService.Controller;
 import com.microservice.RestaurantSearchService.Model.OrderDetail;
 import com.microservice.RestaurantSearchService.Model.Restaurant;
 import com.microservice.RestaurantSearchService.Service.RestaurantService;
-import io.github.resilience4j.circuitbreaker.annotation.CircuitBreaker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.http.HttpEntity;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.MediaType;
+import org.springframework.http.*;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.client.RestTemplate;
 
 import java.util.Arrays;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 @RestController
-@RequestMapping("/api/v1")
+@RequestMapping("/api/v1/restaurant")
 public class RestaurantController {
     Logger logger = LoggerFactory.getLogger(RestaurantController.class);
     @Autowired
     RestTemplate restTemplate;
+
+//    @Autowired
+//    Restaurant restaurant;
 
     RestaurantService restaurantService;
     @Autowired
@@ -30,14 +31,34 @@ public class RestaurantController {
         this.restaurantService=restaurantService;
     }
 
-    @RequestMapping(value = "/vieworder/{orderid}")
-    @CircuitBreaker(name ="RestaurantSearchservice",fallbackMethod = "getapidown")
-    public OrderDetail getProductList(@PathVariable int orderid) throws NullPointerException {
-        HttpHeaders headers = new HttpHeaders();
-        headers.setAccept(Arrays.asList(MediaType.APPLICATION_JSON));
-        HttpEntity<OrderDetail> entity = new HttpEntity<OrderDetail>(headers);
+    @GetMapping("/hell")
+    public String just(){
+        return "this restaurant";
+    }
 
-        return restTemplate.exchange("http://OrderManagementService/api/v1/order/vieworder/"+ orderid, HttpMethod.GET, entity, OrderDetail.class).getBody();
+
+    @PostMapping(value="/addrestaurant")
+    public ResponseEntity<Map<String,String>> addrestaurant(@RequestBody Restaurant restaurant ){
+            Restaurant res= restaurantService.addrestaurant(restaurant);
+             Map<String,String> map = new HashMap<>();
+             map.put("Restaurant name",res.getRestaurantName());
+             map.put("restaurantid", String.valueOf(res.getRestaurantid()));
+
+             return ResponseEntity.status(HttpStatus.CREATED).body(map);
+
+    }
+
+
+    @RequestMapping(value = "/vieworder/{orderid}")
+    //@CircuitBreaker(name ="RestaurantSearchservice",fallbackMethod = "getapidown")
+    public OrderDetail getProductList(@PathVariable int orderid) throws NullPointerException {
+//        HttpHeaders headers = new HttpHeaders();
+//        headers.setAccept(Arrays.asList(MediaType.APPLICATION_JSON));
+//        HttpEntity<OrderDetail> entity = new HttpEntity<OrderDetail>(headers);
+//
+//        return restTemplate.exchange("http://OrderManagementService/api/v1/order/vieworder/"+ orderid, HttpMethod.GET, entity, OrderDetail.class).getBody();
+         return restaurantService.getProductList(orderid);
+
     }
     @RequestMapping(value = "/placeorder", method = RequestMethod.POST)
     public String createProducts(@RequestBody OrderDetail orderDetail) {

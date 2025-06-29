@@ -17,6 +17,12 @@ public class OrderController {
         this.orderService = orderService;
     }
 
+
+    @GetMapping("/hello")
+    public String tocheck(){
+        return "hello world";
+    }
+
     @RequestMapping("/order/vieworder/{orderid}")
     public OrderDetail vieworder(@PathVariable int orderid){
 
@@ -27,6 +33,8 @@ public class OrderController {
     }
     @RequestMapping(value = "/order/placeorder" , method = RequestMethod.POST)
     public String  placeorder(@RequestBody OrderDetail orderDetail){
+          logger.info("object", orderDetail.toString());
+        System.out.println("Item Count: " + orderDetail.toString());
           OrderDetail order =orderService.placeorderservice(orderDetail);
         logger.info("Order is placed");
         return "order is placed,Total price:"+order.getTotalPrice()+",Paymentid:"+order.getPaymentId()+",orderid:"+order.getOrderid();

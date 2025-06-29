@@ -21,5 +21,4 @@ public class ItemQuantity {
     private String itemname;
     private int itemQuantity;
 
-
 }

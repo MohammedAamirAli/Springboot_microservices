@@ -1,7 +1,9 @@
 package com.microservice.RestaurantSearchService.Service;
 
+import com.microservice.RestaurantSearchService.Model.OrderDetail;
 import com.microservice.RestaurantSearchService.Model.Restaurant;
 import com.microservice.RestaurantSearchService.Repository.RestaurantRepository;
+import com.microservice.RestaurantSearchService.interservice.ordeclient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -11,9 +13,17 @@ import java.util.List;
 @Service
 public class RestaurantServiceImpl implements RestaurantService{
     private RestaurantRepository restaurantRepository;
+    private ordeclient ordeclient;
+
     @Autowired
-    public RestaurantServiceImpl(RestaurantRepository restaurantRepository) {
+    public RestaurantServiceImpl(RestaurantRepository restaurantRepository,ordeclient ordeclient) {
         this.restaurantRepository = restaurantRepository;
+        this.ordeclient = ordeclient;
+    }
+
+
+    public OrderDetail getProductList(int orderId) throws NullPointerException {
+        return ordeclient.getOrderById(orderId);
     }
 
     @Transactional
@@ -45,5 +55,12 @@ public class RestaurantServiceImpl implements RestaurantService{
     public List<Restaurant> restbybudget(String budget) {
         List<Restaurant> restaurant=restaurantRepository.getBybudget(budget);
         return restaurant;
+    }
+
+    @Transactional
+    @Override
+    public Restaurant addrestaurant(Restaurant restaurant) {
+        Restaurant res = restaurantRepository.save(restaurant);
+        return res;
     }
 }

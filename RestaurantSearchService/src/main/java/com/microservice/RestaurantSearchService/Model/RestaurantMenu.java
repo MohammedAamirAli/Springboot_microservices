@@ -3,9 +3,7 @@ package com.microservice.RestaurantSearchService.Model;
 
 import lombok.*;
 
-import javax.persistence.Entity;
-import javax.persistence.Id;
-import javax.persistence.Table;
+import javax.persistence.*;
 
 @NoArgsConstructor
 @Data
@@ -18,7 +16,9 @@ import javax.persistence.Table;
 public class RestaurantMenu {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int Columnid;
+
     private String Item;
     private int price;
 }
