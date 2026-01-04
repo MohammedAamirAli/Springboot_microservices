@@ -20,5 +20,40 @@ public class ItemQuantity {
     private int itemprice;
     private String itemname;
     private int itemQuantity;
+    
+    
+	public ItemQuantity(int itemid, int itemprice, String itemname, int itemQuantity) {
+		super();
+		this.itemid = itemid;
+		this.itemprice = itemprice;
+		this.itemname = itemname;
+		this.itemQuantity = itemQuantity;
+	}
+	public int getItemid() {
+		return itemid;
+	}
+	public void setItemid(int itemid) {
+		this.itemid = itemid;
+	}
+	public int getItemprice() {
+		return itemprice;
+	}
+	public void setItemprice(int itemprice) {
+		this.itemprice = itemprice;
+	}
+	public String getItemname() {
+		return itemname;
+	}
+	public void setItemname(String itemname) {
+		this.itemname = itemname;
+	}
+	public int getItemQuantity() {
+		return itemQuantity;
+	}
+	public void setItemQuantity(int itemQuantity) {
+		this.itemQuantity = itemQuantity;
+	}
+    
+    
 
 }
